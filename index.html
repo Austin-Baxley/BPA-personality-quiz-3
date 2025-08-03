@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Personality Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question p {
+      font-weight: bold;
+    }
+    .result {
+      margin-top: 30px;
+      padding: 15px;
+      background: #e0ffe0;
+      border-left: 5px solid green;
+      font-size: 1.2em;
+      display: none;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>What's Your Business Personality?</h1>
+
+  <form id="quizForm">
+    <div class="question">
+      <p>1. What is your name?</p>
+      <input type="text" name="userName" placeholder="Your full name" required>
+    </div>
+
+    <div class="question">
+      <p>2. What is your email address?</p>
+      <input type="email" name="userEmail" placeholder="you@example.com" required>
+    </div>
+
+    <!-- Questions 3 to 12 (10 total quiz questions) -->
+    <div class="question">
+      <p>3. How do you approach a new project?</p>
+      <label><input type="radio" name="q1" value="leader"> I take the lead and set goals</label><br>
+      <label><input type="radio" name="q1" value="innovator"> I brainstorm creative approaches</label><br>
+      <label><input type="radio" name="q1" value="organizer"> I build a detailed plan</label><br>
+      <label><input type="radio" name="q1" value="supporter"> I ask how I can help the team</label>
+    </div>
+
+    <div class="question">
+      <p>4. What excites you most about work?</p>
+      <label><input type="radio" name="q2" value="hustler"> Getting results and pushing limits</label><br>
+      <label><input type="radio" name="q2" value="analyst"> Solving tough problems logically</label><br>
+      <label><input type="radio" name="q2" value="collaborator"> Being part of something bigger</label><br>
+      <label><input type="radio" name="q2" value="innovator"> Creating new things</label>
+    </div>
+
+    <div class="question">
+      <p>5. How do others describe you?</p>
+      <label><input type="radio" name="q3" value="strategist"> Strategic and wise</label><br>
+      <label><input type="radio" name="q3" value="supporter"> Trustworthy and kind</label><br>
+      <label><input type="radio" name="q3" value="leader"> Confident and assertive</label><br>
+      <label><input type="radio" name="q3" value="organizer"> Reliable and organized</label>
+    </div>
+
+    <div class="question">
+      <p>6. You have an hour of free time at work. What do you do?</p>
+      <label><input type="radio" name="q4" value="analyst"> Analyze data or plan improvements</label><br>
+      <label><input type="radio" name="q4" value="collaborator"> Check in with teammates</label><br>
+      <label><input type="radio" name="q4" value="innovator"> Sketch out a new idea</label><br>
+      <label><input type="radio" name="q4" value="hustler"> Knock out extra tasks fast</label>
+    </div>
+
+    <div class="question">
+      <p>7. What's your biggest strength?</p>
+      <label><input type="radio" name="q5" value="organizer"> Discipline and structure</label><br>
+      <label><input type="radio" name="q5" value="collaborator"> Empathy and teamwork</label><br>
+      <label><input type="radio" name="q5" value="leader"> Boldness and decision-making</label><br>
+      <label><input type="radio" name="q5" value="strategist"> Big-picture thinking</label>
+    </div>
+
+    <div class="question">
+      <p>8. What kind of problems do you enjoy solving?</p>
+      <label><input type="radio" name="q6" value="analyst"> Puzzles, patterns, and logic</label><br>
+      <label><input type="radio" name="q6" value="supporter"> Conflict between people</label><br>
+      <label><input type="radio" name="q6" value="leader"> High-stakes decisions</label><br>
+      <label><input type="radio" name="q6" value="innovator"> Creative challenges</label>
+    </div>
+
+    <div class="question">
+      <p>9. What drives your ambition?</p>
+      <label><input type="radio" name="q7" value="hustler"> Success and recognition</label><br>
+      <label><input type="radio" name="q7" value="supporter"> Helping others grow</label><br>
+      <label><input type="radio" name="q7" value="strategist"> Creating long-term impact</label><br>
+      <label><input type="radio" name="q7" value="organizer"> Doing things the right way</label>
+    </div>
+
+    <div class="question">
+      <p>10. In a team, you're usually the one who...</p>
+      <label><input type="radio" name="q8" value="collaborator"> Connects and encourages others</label><br>
+      <label><input type="radio" name="q8" value="leader"> Guides decisions and direction</label><br>
+      <label><input type="radio" name="q8" value="strategist"> Anticipates future issues</label><br>
+      <label><input type="radio" name="q8" value="analyst"> Breaks down complex ideas</label>
+    </div>
+
+    <div class="question">
+      <p>11. What’s your ideal task?</p>
+      <label><input type="radio" name="q9" value="supporter"> Helping someone succeed</label><br>
+      <label><input type="radio" name="q9" value="innovator"> Designing something new</label><br>
+      <label><input type="radio" name="q9" value="organizer"> Managing a checklist</label><br>
+      <label><input type="radio" name="q9" value="hustler"> Selling a great idea</label>
+    </div>
+
+    <div class="question">
+      <p>12. How do you make decisions?</p>
+      <label><input type="radio" name="q10" value="leader"> I trust my instincts</label><br>
+      <label><input type="radio" name="q10" value="analyst"> I weigh data and logic</label><br>
+      <label><input type="radio" name="q10" value="collaborator"> I seek feedback</label><br>
+      <label><input type="radio" name="q10" value="strategist"> I think long-term</label>
+    </div>
+
+    <button type="button" onclick="calculateResult()">See My Personality</button>
+  </form>
+
+  <div class="result" id="resultBox"></div>
+
+  <script>
+    function calculateResult() {
+      const form = document.forms["quizForm"];
+      const name = form["userName"].value;
+      const email = form["userEmail"].value;
+
+      if (!name || !email) {
+        alert("Please enter your name and email.");
+        return;
+      }
+
+      const scores = {
+        leader: 0, innovator: 0, organizer: 0, collaborator: 0,
+        analyst: 0, hustler: 0, strategist: 0, supporter: 0
+      };
+
+      for (let i = 1; i <= 10; i++) {
+        const answer = form["q" + i].value;
+        if (!answer) {
+          alert("Please answer all the questions.");
+          return;
+        }
+        scores[answer]++;
+      }
+
+      let topType = Object.keys(scores).reduce((a, b) =>
+        scores[a] > scores[b] ? a : b
+      );
+
+      const descriptions = {
+        leader: "The Leader 🧭",
+        innovator: "The Innovator 💡",
+        organizer: "The Organizer 📋",
+        collaborator: "The Collaborator 🤝",
+        analyst: "The Analyst 📊",
+        hustler: "The Hustler 🔥",
+        strategist: "The Strategist ♟️",
+        supporter: "The Supporter 🌱"
+      };
+
+      const resultLabel = descriptions[topType];
+
+      // Display Result
+      const resultBox = document.getElementById("resultBox");
+      resultBox.innerText = `${name}, your business personality is: ${resultLabel}`;
+      resultBox.style.display = "block";
+
+      // Send to Google Apps Script Webhook
+      fetch("https://script.google.com/macros/s/AKfycbx7I0v6UfkfJPR1dogKf-segYLUg4_ffV6QaDRhAghxZRNAnZvyDID_4G8tr48wC3N1/exec", {
+        method: "POST",
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          result: resultLabel
+        }),
+        headers: {
+          "Content-Type": "application/json"
+        }
+      })
+      .then(response => console.log("Submitted to Google Sheet"))
+      .catch(error => console.error("Error submitting:", error));
+    }
+  </script>
+
+</body>
+</html>
